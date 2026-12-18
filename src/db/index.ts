@@ -4,6 +4,8 @@ import * as schema from "./schema";
 
 export type DB = NodePgDatabase<typeof schema>;
 
+export const DB_NOT_CONNECTED = "The database isn't connected yet.";
+
 declare global {
   var __tennisDb: Promise<DB> | undefined;
 }
@@ -26,6 +28,11 @@ async function create(): Promise<DB> {
       // Not running on Vercel.
     }
     return drizzle(pool, { schema, casing: "snake_case" });
+  }
+
+  if (process.env.VERCEL) {
+    // Never fall back to a local file database on Vercel.
+    throw new Error(DB_NOT_CONNECTED);
   }
 
   // No DATABASE_URL: a local Postgres stored in ./.data, for development.

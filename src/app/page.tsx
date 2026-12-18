@@ -1,14 +1,16 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { adminExists, getTeamsWithSeasons } from "@/lib/data";
 
 export default async function Home() {
+  await connection(); // always read fresh from the database
   if (!(await adminExists())) redirect("/setup");
   const teams = await getTeamsWithSeasons();
 
   return (
     <div className="min-h-dvh">
-      <header className="bg-brand text-white">
+      <header className="bg-brand-dark text-white">
         <div className="mx-auto flex max-w-3xl items-center gap-4 px-6 py-10">
           <img
             src="/brand/sawgrass-badge.png"

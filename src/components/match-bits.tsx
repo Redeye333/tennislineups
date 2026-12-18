@@ -52,7 +52,7 @@ export function MatchCard({
   return (
     <div
       className={`card flex flex-wrap items-center gap-x-4 gap-y-3 p-3.5 sm:p-4 ${
-        selected ? "outline-2 -outline-offset-2 outline-brand" : ""
+        selected ? "lg:outline-2 lg:-outline-offset-2 lg:outline-brand" : ""
       }`}
     >
       <Link href={href} scroll={false} className="flex min-w-0 flex-[1_1_260px] items-center gap-3.5 text-ink no-underline">
@@ -157,7 +157,7 @@ export function MatchDetailPanel({
 
       <section className="flex flex-col gap-2">
         <div className="flex items-baseline justify-between">
-          <div className="eyebrow">Courts</div>
+          <div className="eyebrow">Courts{m.courts.length ? ` · ${timeRange(m.startTime, m.endTime)}` : ""}</div>
           {m.courts.length > 0 && (
             <div className={`text-xs font-semibold ${m.courtsConfirmed ? "text-in" : "text-muted"}`}>
               {m.courtsConfirmed ? "Confirmed" : "Tentative"}
@@ -173,9 +173,9 @@ export function MatchDetailPanel({
             {m.courts.map((c) => (
               <div key={c.id} className="rounded-xl border border-line p-2.5 text-center">
                 <div className="font-display text-xl font-bold">{c.label}</div>
-                <div className="text-xs text-muted">
-                  {timeRange(c.startTime ?? m.startTime, c.endTime ?? m.endTime)}
-                </div>
+                {(c.startTime && c.startTime !== m.startTime) || (c.endTime && c.endTime !== m.endTime) ? (
+                  <div className="text-xs text-muted">{timeRange(c.startTime ?? m.startTime, c.endTime ?? m.endTime)}</div>
+                ) : null}
               </div>
             ))}
           </div>

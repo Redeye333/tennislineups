@@ -96,7 +96,9 @@ export function NewTeamForm() {
           <input name="seasonName" className="field" placeholder="e.g. Winter 2027" required />
         </label>
         <label className="label">
-          Page address <span className="font-normal text-muted">(optional)</span>
+          <span>
+            Page address <span className="font-normal text-muted">(optional)</span>
+          </span>
           <input name="slug" className="field" placeholder="sawgrass-40" />
         </label>
         <label className="label">

@@ -93,7 +93,9 @@ export function MatchForm({
             <input name="endTime" type="time" className="field" value={end} onChange={(e) => setEnd(e.target.value)} />
           </label>
           <label className="label">
-            Arrive by <span className="font-normal text-muted">(optional)</span>
+            <span>
+              Arrive by <span className="font-normal text-muted">(optional)</span>
+            </span>
             <input name="arriveBy" type="time" className="field" defaultValue={initial.arriveBy} />
           </label>
         </div>

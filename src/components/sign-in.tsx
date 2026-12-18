@@ -65,6 +65,7 @@ function PinEntry({ seasonId, player, onBack }: { seasonId: string; player: Play
   const [state, action, pending] = useActionState(signIn, undefined);
   const [pin, setPin] = useState("");
   const [first, setFirst] = useState<string | null>(null); // the first entry when creating a PIN
+  const [typing, setTyping] = useState(false); // using a keyboard rather than the keypad
   const formRef = useRef<HTMLFormElement>(null);
   const [seen, setSeen] = useState(state);
 
@@ -106,7 +107,7 @@ function PinEntry({ seasonId, player, onBack }: { seasonId: string; player: Play
       <div className="text-center">
         <h1 className="font-display text-2xl font-bold">Hi {firstName(player.name)}</h1>
         <p className="mt-1 text-body">{title}</p>
-        {creating && step === "create" && (
+        {creating && (
           <p className="mt-1 text-sm text-muted">First time here. The PIN you choose keeps others from changing your answers.</p>
         )}
       </div>
@@ -130,19 +131,19 @@ function PinEntry({ seasonId, player, onBack }: { seasonId: string; player: Play
         pattern="\d{4}"
         maxLength={4}
         value={step === "confirm" ? (first ?? "") : pin}
-        onChange={(e) => update(e.target.value)}
-        className="field text-center tracking-[0.5em] sm:block"
+        onChange={(e) => {
+          setTyping(true);
+          update(e.target.value);
+        }}
+        className="field text-center tracking-[0.5em]"
         placeholder="PIN"
         readOnly={step === "confirm"}
         hidden={step === "confirm"}
       />
-      {step === "confirm" && <ConfirmMirror pin={pin} onChange={update} />}
-      {state?.error && pin.length === 0 && first === null && (
-        <p role="alert" className="text-center font-medium text-danger">
-          {state.error}
-        </p>
-      )}
-      {pending && <p className="text-center text-muted">Checking…</p>}
+      {step === "confirm" && <ConfirmMirror pin={pin} onChange={update} autoFocus={typing} />}
+      <p role="alert" aria-live="polite" className="min-h-6 text-center font-medium text-danger">
+        {pending ? <span className="font-normal text-muted">Checking…</span> : pin.length === 0 && first === null ? state?.error : null}
+      </p>
       <div className="grid grid-cols-3 gap-2.5">
         {keys.map((k) =>
           k === "" ? (
@@ -153,7 +154,10 @@ function PinEntry({ seasonId, player, onBack }: { seasonId: string; player: Play
               type="button"
               aria-label={k === "del" ? "Delete" : k}
               disabled={pending}
-              onClick={() => update(k === "del" ? pin.slice(0, -1) : pin + k)}
+              onClick={() => {
+                setTyping(false);
+                update(k === "del" ? pin.slice(0, -1) : pin + k);
+              }}
               className="h-14 rounded-2xl bg-white font-display text-2xl font-semibold shadow-[0_1px_0_rgba(15,31,23,.08)] active:bg-mist"
             >
               {k === "del" ? "⌫" : k}
@@ -167,10 +171,11 @@ function PinEntry({ seasonId, player, onBack }: { seasonId: string; player: Play
 }
 
 /** While confirming a new PIN, typed digits go here and the real "pin" field holds the first entry. */
-function ConfirmMirror({ pin, onChange }: { pin: string; onChange: (v: string) => void }) {
+function ConfirmMirror({ pin, onChange, autoFocus }: { pin: string; onChange: (v: string) => void; autoFocus: boolean }) {
   return (
     <input
       aria-label="PIN again"
+      autoFocus={autoFocus}
       type="password"
       inputMode="numeric"
       autoComplete="new-password"

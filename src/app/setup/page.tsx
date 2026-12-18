@@ -1,10 +1,12 @@
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { adminExists } from "@/lib/data";
 import { SetupForm } from "./setup-form";
 
 export const metadata = { title: "Set up" };
 
 export default async function SetupPage() {
+  await connection();
   if (await adminExists()) redirect("/");
   return (
     <main className="mx-auto max-w-xl px-5 py-10">

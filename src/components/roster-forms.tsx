@@ -18,11 +18,15 @@ export function AddPlayerForm({ seasonId, others }: { seasonId: string; others: 
         </label>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <label className="label">
-            Email <span className="font-normal text-muted">(optional, for reminders)</span>
+            <span>
+              Email <span className="font-normal text-muted">(optional, for reminders)</span>
+            </span>
             <input name="email" type="email" className="field" autoComplete="off" />
           </label>
           <label className="label">
-            Mobile <span className="font-normal text-muted">(optional)</span>
+            <span>
+              Mobile <span className="font-normal text-muted">(optional)</span>
+            </span>
             <input name="phone" type="tel" className="field" autoComplete="off" />
           </label>
         </div>

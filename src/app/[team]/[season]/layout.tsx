@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getSeasonContext } from "@/lib/data";
 import { SiteHeader } from "@/components/site-header";
 
@@ -14,6 +15,14 @@ export default async function SeasonLayout({
     <div className="min-h-dvh">
       <SiteHeader ctx={ctx} />
       {children}
+      <footer className="mx-auto flex max-w-6xl flex-wrap gap-x-5 gap-y-2 px-4 pb-10 text-sm text-muted sm:px-6">
+        <Link href="/" className="underline underline-offset-2">
+          All teams and seasons
+        </Link>
+        <a href={`${ctx.base}/calendar.ics`} className="underline underline-offset-2">
+          {ctx.season.name} calendar
+        </a>
+      </footer>
     </div>
   );
 }

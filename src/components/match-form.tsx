@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useFormAction } from "@/lib/use-form-action";
+import { useState } from "react";
 import Link from "next/link";
 import { deleteMatch, saveMatch } from "@/lib/actions";
 
@@ -34,7 +35,7 @@ export function MatchForm({
   backHref: string;
   saved?: boolean;
 }) {
-  const [state, action, pending] = useActionState(saveMatch, undefined);
+  const [state, action, pending] = useFormAction(saveMatch);
   const [isHome, setIsHome] = useState(initial.isHome);
   const [courts, setCourts] = useState<Court[]>(initial.courts);
   const [start, setStart] = useState(initial.startTime);
@@ -44,7 +45,7 @@ export function MatchForm({
 
   return (
     <div className="card flex flex-col gap-6 p-5 sm:p-7">
-      <form action={action} className="flex flex-col gap-6">
+      <form onSubmit={action} className="flex flex-col gap-6">
         <input type="hidden" name="seasonId" value={seasonId} />
         <input type="hidden" name="id" value={initial.id ?? ""} />
         <input type="hidden" name="isHome" value={isHome ? "home" : "away"} />

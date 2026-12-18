@@ -17,11 +17,9 @@ export function SiteHeader({ ctx }: { ctx: SeasonContext }) {
     <header className="bg-brand-dark text-white">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3 sm:px-6">
         <Link href={base} className="flex items-center gap-3 text-white no-underline">
-          <img
-            src="/brand/sawgrass-badge.png"
-            alt="Sawgrass Country Club"
-            className="h-12 w-auto rounded-md ring-2 ring-white/90"
-          />
+          <span className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-white p-1">
+            <img src="/brand/sawgrass-grass.png" alt="Sawgrass Country Club" className="h-full w-full object-contain" />
+          </span>
           <span className="leading-tight">
             <span className="block font-display text-lg font-bold">{team.name}</span>
             <span className="block text-sm text-[#e3f0e6]">

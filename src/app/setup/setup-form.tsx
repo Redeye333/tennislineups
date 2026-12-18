@@ -1,12 +1,12 @@
 "use client";
 
-import { useActionState } from "react";
+import { useFormAction } from "@/lib/use-form-action";
 import { setupSite } from "@/lib/actions";
 
 export function SetupForm({ needsCode }: { needsCode: boolean }) {
-  const [state, action, pending] = useActionState(setupSite, undefined);
+  const [state, action, pending] = useFormAction(setupSite);
   return (
-    <form action={action} className="card flex flex-col gap-5 p-6">
+    <form onSubmit={action} className="card flex flex-col gap-5 p-6">
       {needsCode && (
         <label className="label">
           Setup code

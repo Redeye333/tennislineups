@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useFormAction } from "@/lib/use-form-action";
 import { createSeason, createTeam, updateSeason } from "@/lib/actions";
 
 function Msg({ state }: { state?: { error?: string; ok?: string } }) {
@@ -17,9 +17,9 @@ export function SeasonSettingsForm(props: {
   homeVenueName: string;
   homeAddress: string;
 }) {
-  const [state, action, pending] = useActionState(updateSeason, undefined);
+  const [state, action, pending] = useFormAction(updateSeason);
   return (
-    <form action={action} className="card flex flex-col gap-4 p-5">
+    <form onSubmit={action} className="card flex flex-col gap-4 p-5">
       <h2 className="font-display text-lg font-bold">Season settings</h2>
       <input type="hidden" name="seasonId" value={props.seasonId} />
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -56,9 +56,9 @@ export function SeasonSettingsForm(props: {
 }
 
 export function NewSeasonForm({ seasonId }: { seasonId: string }) {
-  const [state, action, pending] = useActionState(createSeason, undefined);
+  const [state, action, pending] = useFormAction(createSeason);
   return (
-    <form action={action} className="card flex flex-col gap-4 p-5">
+    <form onSubmit={action} className="card flex flex-col gap-4 p-5">
       <h2 className="font-display text-lg font-bold">Start a new season</h2>
       <input type="hidden" name="seasonId" value={seasonId} />
       <label className="label">
@@ -81,9 +81,9 @@ export function NewSeasonForm({ seasonId }: { seasonId: string }) {
 }
 
 export function NewTeamForm() {
-  const [state, action, pending] = useActionState(createTeam, undefined);
+  const [state, action, pending] = useFormAction(createTeam);
   return (
-    <form action={action} className="card flex flex-col gap-4 p-5">
+    <form onSubmit={action} className="card flex flex-col gap-4 p-5">
       <h2 className="font-display text-lg font-bold">Add another team</h2>
       <p className="text-sm text-muted">For another league at the club. Each team gets its own address, roster and seasons. Site admins only.</p>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

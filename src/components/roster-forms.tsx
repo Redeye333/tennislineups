@@ -1,16 +1,16 @@
 "use client";
 
-import { useActionState } from "react";
+import { useFormAction } from "@/lib/use-form-action";
 import { addPlayer, removeFromSeason, resetPin, updatePlayer } from "@/lib/actions";
 import type { RosterEntry } from "@/lib/data";
 
 export function AddPlayerForm({ seasonId, others }: { seasonId: string; others: { id: string; name: string }[] }) {
-  const [state, action, pending] = useActionState(addPlayer, undefined);
-  const [state2, action2, pending2] = useActionState(addPlayer, undefined);
+  const [state, action, pending] = useFormAction(addPlayer);
+  const [state2, action2, pending2] = useFormAction(addPlayer);
   return (
     <div className="card flex flex-col gap-5 p-5">
       <h2 className="font-display text-lg font-bold">Add a player</h2>
-      <form action={action} className="flex flex-col gap-3" key={state?.ok}>
+      <form onSubmit={action} className="flex flex-col gap-3" key={state?.ok}>
         <input type="hidden" name="seasonId" value={seasonId} />
         <label className="label">
           Name
@@ -40,7 +40,7 @@ export function AddPlayerForm({ seasonId, others }: { seasonId: string; others: 
         </button>
       </form>
       {others.length > 0 && (
-        <form action={action2} className="flex flex-col gap-3 border-t border-hair pt-4">
+        <form onSubmit={action2} className="flex flex-col gap-3 border-t border-hair pt-4">
           <input type="hidden" name="seasonId" value={seasonId} />
           <label className="label">
             Or add someone from another season
@@ -67,7 +67,7 @@ export function AddPlayerForm({ seasonId, others }: { seasonId: string; others: 
 }
 
 export function PlayerRow({ seasonId, p, isMe }: { seasonId: string; p: RosterEntry; isMe: boolean }) {
-  const [state, action, pending] = useActionState(updatePlayer, undefined);
+  const [state, action, pending] = useFormAction(updatePlayer);
   const locked = p.lockedUntil && new Date(p.lockedUntil) > new Date();
   return (
     <li className="card">
@@ -87,7 +87,7 @@ export function PlayerRow({ seasonId, p, isMe }: { seasonId: string; p: RosterEn
           <span className="hidden text-sm text-brand group-open:inline">Close</span>
         </summary>
         <div className="flex flex-col gap-4 border-t border-hair p-4">
-          <form action={action} className="flex flex-col gap-3">
+          <form onSubmit={action} className="flex flex-col gap-3">
             <input type="hidden" name="seasonId" value={seasonId} />
             <input type="hidden" name="personId" value={p.id} />
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">

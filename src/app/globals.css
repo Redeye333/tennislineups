@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #00713d;
+  --color-brand-dark: #005a30;
+  --color-ink: #0f1f17;
+  --color-paper: #f4f5ef;
+  --color-grass: #c8e39a;
+  --color-grass-ink: #1f3a10;
+  --color-mist: #eef2e8;
+  --color-line: #d0d6ca;
+  --color-hair: #eceee8;
+  --color-muted: #56655b;
+  --color-body: #3e4a42;
+  --color-in: #1f7a3e;
+  --color-maybe: #f2b53a;
+  --color-maybe-ink: #2a1d00;
+  --color-out: #4a4f4b;
+  --color-away: #e3e6ee;
+  --color-away-ink: #28324a;
+  --color-note: #fbfce9;
+  --color-note-line: #e3eaa8;
+  --color-danger: #9b2c1a;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+.field {
+  width: 100%;
+  border: 1px solid #c9d0c2;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #fff;
+  font-size: 16px;
+  color: var(--color-ink);
+}
+.field:focus {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 1px;
+}
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-body);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn-primary {
+  background: var(--color-brand);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: var(--color-brand-dark);
+}
+.btn-secondary {
+  background: #fff;
+  color: var(--color-ink);
+  border: 1px solid var(--color-line);
+}
+.btn-secondary:hover {
+  background: var(--color-mist);
+}
+.btn-ghost {
+  background: #fff;
+  color: var(--color-brand);
+  border: 1px dashed #8a968d;
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(15, 31, 23, 0.08);
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}

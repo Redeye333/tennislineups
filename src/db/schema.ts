@@ -14,7 +14,7 @@ import {
 
 const createdAt = () => timestamp({ withTimezone: true }).notNull().defaultNow();
 
-/** A team in a league, e.g. "Sawgrass 35". Lives at /<slug>. */
+/** A team in a league, e.g. "Sawgrass 3.5". Lives at /<slug>. */
 export const teams = pgTable("teams", {
   id: uuid().primaryKey().defaultRandom(),
   slug: text().notNull().unique(),

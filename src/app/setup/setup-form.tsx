@@ -37,7 +37,7 @@ export function SetupForm({ needsCode }: { needsCode: boolean }) {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <label className="label">
             Team name
-            <input name="teamName" className="field" defaultValue="Sawgrass 35" required />
+            <input name="teamName" className="field" defaultValue="Sawgrass 3.5" required />
           </label>
           <label className="label">
             Season

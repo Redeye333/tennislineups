@@ -39,7 +39,7 @@ Live: https://sawgrass-tennis.vercel.app (Vercel project `sawgrass-tennis`, depl
    vercel integration add neon --name sawgrass-tennis-db --no-claim
    ```
 2. **Redeploy** so the build creates the tables: `vercel --prod`, or push any commit.
-3. **Claim the site:** open https://sawgrass-tennis.vercel.app/setup. It asks for the setup code (stored in Vercel as `SETUP_CODE`), your name and PIN, and creates **Sawgrass 35 · Winter 2027** with you as captain and site admin.
+3. **Claim the site:** open https://sawgrass-tennis.vercel.app/setup. It asks for the setup code (stored in Vercel as `SETUP_CODE`), your name and PIN, and creates **Sawgrass 3.5 · Winter 2027** with you as captain and site admin.
 4. Add players and matches under **Manage**, or hand over the schedule to be imported.
 
 ### Custom domain
@@ -50,7 +50,7 @@ Vercel → project `sawgrass-tennis` → Settings → Domains → add the domain
 
 ```bash
 npm install
-npm run db:seed:demo   # sample Sawgrass 35 · Winter 2027 data in a local database (.data/)
+npm run db:seed:demo   # sample Sawgrass 3.5 · Winter 2027 data in a local database (.data/)
 npm run dev            # http://localhost:3000
 ```
 

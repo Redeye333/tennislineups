@@ -89,7 +89,7 @@ export function NewTeamForm() {
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <label className="label">
           Team name
-          <input name="teamName" className="field" placeholder="e.g. Sawgrass 40" required />
+          <input name="teamName" className="field" placeholder="e.g. Sawgrass 4.0" required />
         </label>
         <label className="label">
           First season

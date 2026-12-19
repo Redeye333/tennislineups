@@ -1,4 +1,4 @@
-// Fills a LOCAL database with the Sawgrass 35 · Winter 2027 demo from the mockups.
+// Fills a LOCAL database with the Sawgrass 3.5 · Winter 2027 demo from the mockups.
 // Sample players and opponents only; the real schedule replaces this.
 //   npm run db:seed:demo
 // Demo captain: "Tom Daly", PIN from DEMO_PIN (default 1234). Everyone else picks a PIN on first sign-in.
@@ -23,7 +23,7 @@ async function main() {
 
   const [team] = await db
     .insert(schema.teams)
-    .values({ slug: "sawgrass-35", name: "Sawgrass 35", homeVenueName: "Sawgrass Country Club", homeAddress: "" })
+    .values({ slug: "sawgrass-35", name: "Sawgrass 3.5", homeVenueName: "Sawgrass Country Club", homeAddress: "" })
     .returning();
   const [season] = await db
     .insert(schema.seasons)

@@ -2,6 +2,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { adminExists, getSeasonContext } from "@/lib/data";
 import { SiteHeader } from "@/components/site-header";
+import { signOut } from "@/lib/actions";
+import { firstName } from "@/lib/format";
 
 export default async function SeasonLayout({
   children,
@@ -18,13 +20,20 @@ export default async function SeasonLayout({
     <div className="min-h-dvh">
       <SiteHeader ctx={ctx} />
       {children}
-      <footer className="mx-auto flex max-w-6xl flex-wrap gap-x-5 gap-y-2 px-4 pb-10 text-sm text-muted sm:px-6">
-        <Link href="/" className="underline underline-offset-2">
-          All teams and seasons
-        </Link>
+      <footer className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-2 px-4 pb-10 text-sm text-muted sm:px-6">
         <a href={`${ctx.base}/calendar.ics`} className="underline underline-offset-2">
           {ctx.season.name} calendar
         </a>
+        <Link href="/" className="underline underline-offset-2">
+          All teams and seasons
+        </Link>
+        {ctx.person && (
+          // For a shared device: forget who this is so someone else can sign in.
+          <form action={signOut} className="ml-auto">
+            <input type="hidden" name="redirectTo" value={ctx.base} />
+            <button className="py-2 underline underline-offset-2">Not {firstName(ctx.person.name)}? Sign out</button>
+          </form>
+        )}
       </footer>
     </div>
   );

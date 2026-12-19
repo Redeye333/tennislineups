@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { SeasonContext } from "@/lib/data";
-import { signOut } from "@/lib/actions";
 import { NavLinks } from "./nav-links";
 
 export function SiteHeader({ ctx }: { ctx: SeasonContext }) {
@@ -29,17 +28,16 @@ export function SiteHeader({ ctx }: { ctx: SeasonContext }) {
           </span>
         </Link>
         {links.length > 0 && <NavLinks links={links} />}
-        {person && (
-          <form action={signOut} className="ml-auto flex items-center gap-2 text-sm text-[#e3f0e6]">
+        <div className="ml-auto flex items-center gap-2 text-sm text-[#e3f0e6]">
+          {person && (
             <span>
               Signed in as <strong className="text-white">{person.name}</strong>
             </span>
-            <input type="hidden" name="redirectTo" value={base} />
-            <button className="rounded-lg px-2 py-2 text-white underline underline-offset-2 hover:bg-white/10">
-              Switch
-            </button>
-          </form>
-        )}
+          )}
+          <Link href="/" className="rounded-lg px-2 py-2 text-white underline underline-offset-2 hover:bg-white/10">
+            Switch team
+          </Link>
+        </div>
       </div>
     </header>
   );

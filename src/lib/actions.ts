@@ -78,6 +78,8 @@ export async function signIn(_prev: FormState, form: FormData): Promise<FormStat
   if (!isValidPin(pin)) return { error: "Your PIN is 4 digits." };
 
   const d = await db();
+  const admins = await d.select({ id: schema.people.id }).from(schema.people).where(eq(schema.people.isAdmin, true)).limit(1);
+  if (!admins.length) return { error: "This site isn't set up yet." };
   const person = (await d.select().from(schema.people).where(eq(schema.people.id, personId)).limit(1))[0];
   if (!person || !(await roleIn(seasonId, personId))) return { error: "That name isn't on this team's roster." };
 

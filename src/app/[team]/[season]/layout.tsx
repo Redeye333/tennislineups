@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { getSeasonContext } from "@/lib/data";
+import { redirect } from "next/navigation";
+import { adminExists, getSeasonContext } from "@/lib/data";
 import { SiteHeader } from "@/components/site-header";
 
 export default async function SeasonLayout({
@@ -10,6 +11,8 @@ export default async function SeasonLayout({
   params: Promise<{ team: string; season: string }>;
 }) {
   const { team, season } = await params;
+  // Nobody can sign in until the site's first captain has claimed it at /setup.
+  if (!(await adminExists())) redirect("/setup");
   const ctx = await getSeasonContext(team, season);
   return (
     <div className="min-h-dvh">

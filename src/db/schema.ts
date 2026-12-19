@@ -47,6 +47,8 @@ export const people = pgTable("people", {
   name: text().notNull(),
   email: text(),
   phone: text(),
+  /** NTRP rating as written, e.g. "3.5". */
+  ntrp: text(),
   pinHash: text(),
   pinSetAt: timestamp({ withTimezone: true }),
   failedPinAttempts: integer().notNull().default(0),

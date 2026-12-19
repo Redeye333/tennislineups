@@ -11,6 +11,7 @@ export type RosterEntry = {
   name: string;
   email: string | null;
   phone: string | null;
+  ntrp: string | null;
   role: Role;
   hasPin: boolean;
   isAdmin: boolean;
@@ -88,6 +89,7 @@ export const getRoster = cache(async (seasonId: string): Promise<RosterEntry[]> 
       name: schema.people.name,
       email: schema.people.email,
       phone: schema.people.phone,
+      ntrp: schema.people.ntrp,
       role: schema.seasonMembers.role,
       pinHash: schema.people.pinHash,
       isAdmin: schema.people.isAdmin,

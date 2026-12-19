@@ -12,10 +12,16 @@ export function AddPlayerForm({ seasonId, others }: { seasonId: string; others: 
       <h2 className="font-display text-lg font-bold">Add a player</h2>
       <form onSubmit={action} className="flex flex-col gap-3" key={state?.ok}>
         <input type="hidden" name="seasonId" value={seasonId} />
-        <label className="label">
-          Name
-          <input name="name" className="field" required autoComplete="off" />
-        </label>
+        <div className="grid grid-cols-[1fr_88px] gap-3">
+          <label className="label">
+            Name
+            <input name="name" className="field" required autoComplete="off" />
+          </label>
+          <label className="label">
+            NTRP
+            <input name="ntrp" className="field" inputMode="decimal" placeholder="3.5" />
+          </label>
+        </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <label className="label">
             <span>
@@ -77,6 +83,7 @@ export function PlayerRow({ seasonId, p, isMe }: { seasonId: string; p: RosterEn
             {p.name}
             {isMe && <span className="ml-1 font-normal text-muted">(you)</span>}
           </span>
+          {p.ntrp && <span className="w-10 text-sm text-muted">{p.ntrp}</span>}
           <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${p.role === "captain" ? "bg-grass text-grass-ink" : "bg-mist text-body"}`}>
             {p.role === "captain" ? "Captain" : "Player"}
           </span>
@@ -90,10 +97,14 @@ export function PlayerRow({ seasonId, p, isMe }: { seasonId: string; p: RosterEn
           <form onSubmit={action} className="flex flex-col gap-3">
             <input type="hidden" name="seasonId" value={seasonId} />
             <input type="hidden" name="personId" value={p.id} />
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-[2fr_80px_2fr_1.5fr]">
               <label className="label">
                 Name
                 <input name="name" className="field" defaultValue={p.name} required />
+              </label>
+              <label className="label">
+                NTRP
+                <input name="ntrp" className="field" inputMode="decimal" defaultValue={p.ntrp ?? ""} />
               </label>
               <label className="label">
                 Email

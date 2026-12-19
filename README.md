@@ -54,7 +54,7 @@ npm run db:seed:demo   # sample Sawgrass 35 · Winter 2027 data in a local datab
 npm run dev            # http://localhost:3000
 ```
 
-Without `DATABASE_URL` the app uses a built-in local Postgres (PGlite) stored in `.data/`. The demo captain is **Tom Daly** with the PIN in `scripts/seed-demo.ts` (`DEMO_PIN`, default `1234`); other demo players choose a PIN on first sign-in. Stop `npm run dev` before re-running the seed.
+`vercel env pull` writes the live database address into `.env.local`; `.env.development.local` blanks it so `npm run dev` stays on local data. Without `DATABASE_URL` the app uses a built-in local Postgres (PGlite) stored in `.data/`. The demo captain is **Tom Daly** with the PIN in `scripts/seed-demo.ts` (`DEMO_PIN`, default `1234`); other demo players choose a PIN on first sign-in. Stop `npm run dev` before re-running the seed.
 
 ## Tech
 

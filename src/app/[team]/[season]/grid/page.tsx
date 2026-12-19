@@ -93,6 +93,7 @@ export default async function GridPage({
                   <th scope="row" className={`sticky left-0 z-10 whitespace-nowrap border-b border-hair px-4 py-2 text-left font-semibold ${p.id === ctx.person!.id ? "bg-note" : "bg-white"}`}>
                     {p.name}
                     {p.role === "captain" && <span className="ml-1 text-xs font-normal text-muted">(C)</span>}
+                    {p.ntrp && <span className="ml-1.5 text-xs font-normal text-muted">{p.ntrp}</span>}
                   </th>
                   {matches.map((m) => {
                     const s = avail[m.id]?.[p.id] ?? null;

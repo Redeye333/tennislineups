@@ -175,10 +175,23 @@ export async function setupSite(_prev: FormState, form: FormData): Promise<FormS
       .values({ teamId: team.id, slug: seasonSlug, name: v.seasonName, isCurrent: true })
       .returning();
   }
-  const [me] = await d
-    .insert(schema.people)
-    .values({ name: v.name, isAdmin: true, pinHash: await hashPin(v.pin), pinSetAt: new Date() })
-    .returning();
+  // If the roster already has this name (e.g. imported before setup), claim that person.
+  const existing = (
+    await d
+      .select({ id: schema.people.id })
+      .from(schema.seasonMembers)
+      .innerJoin(schema.people, eq(schema.people.id, schema.seasonMembers.personId))
+      .where(and(eq(schema.seasonMembers.seasonId, season.id), sql`lower(${schema.people.name}) = lower(${v.name})`))
+      .limit(1)
+  )[0];
+  const pinFields = { isAdmin: true, pinHash: await hashPin(v.pin), pinSetAt: new Date(), failedPinAttempts: 0, lockedUntil: null };
+  const [me] = existing
+    ? await d.update(schema.people).set(pinFields).where(eq(schema.people.id, existing.id)).returning()
+    : await d.insert(schema.people).values({ name: v.name, ...pinFields }).returning();
+  await d
+    .update(schema.seasonMembers)
+    .set({ role: "captain" })
+    .where(and(eq(schema.seasonMembers.seasonId, season.id), eq(schema.seasonMembers.personId, me.id)));
   await d.insert(schema.seasonMembers).values({ seasonId: season.id, personId: me.id, role: "captain" }).onConflictDoNothing();
   await audit(season.id, me.id, "site.setup", { team: team.name, season: season.name });
   await startSession(me.id);
@@ -339,6 +352,7 @@ export async function deleteMatch(form: FormData) {
 
 const personFields = z.object({
   name: z.string().min(2, "Enter a name."),
+  ntrp: z.string().regex(/^(\d(\.\d)?)?$/, "NTRP looks like 3.5."),
   email: z.string().email("That email doesn't look right.").or(z.literal("")),
   phone: z.string().max(40),
 });
@@ -361,11 +375,11 @@ export async function addPlayer(_prev: FormState, form: FormData): Promise<FormS
     personId = p.id;
     name = p.name;
   } else {
-    const parsed = personFields.safeParse({ name: str(form.get("name")), email: str(form.get("email")), phone: str(form.get("phone")) });
+    const parsed = personFields.safeParse({ name: str(form.get("name")), ntrp: str(form.get("ntrp")), email: str(form.get("email")), phone: str(form.get("phone")) });
     if (!parsed.success) return { error: parsed.error.issues[0]?.message };
     const [p] = await d
       .insert(schema.people)
-      .values({ name: parsed.data.name, email: parsed.data.email || null, phone: parsed.data.phone || null })
+      .values({ name: parsed.data.name, ntrp: parsed.data.ntrp || null, email: parsed.data.email || null, phone: parsed.data.phone || null })
       .returning();
     personId = p.id;
     name = p.name;
@@ -387,12 +401,12 @@ export async function updatePlayer(_prev: FormState, form: FormData): Promise<Fo
     return { error: (e as Error).message };
   }
   if (!(await roleIn(seasonId, personId))) return { error: "That player isn't on this roster." };
-  const parsed = personFields.safeParse({ name: str(form.get("name")), email: str(form.get("email")), phone: str(form.get("phone")) });
+  const parsed = personFields.safeParse({ name: str(form.get("name")), ntrp: str(form.get("ntrp")), email: str(form.get("email")), phone: str(form.get("phone")) });
   if (!parsed.success) return { error: parsed.error.issues[0]?.message };
   const d = await db();
   await d
     .update(schema.people)
-    .set({ name: parsed.data.name, email: parsed.data.email || null, phone: parsed.data.phone || null })
+    .set({ name: parsed.data.name, ntrp: parsed.data.ntrp || null, email: parsed.data.email || null, phone: parsed.data.phone || null })
     .where(eq(schema.people.id, personId));
   const role = str(form.get("role")) === "captain" ? "captain" : "player";
   await d
